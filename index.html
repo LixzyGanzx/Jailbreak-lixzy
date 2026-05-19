@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lixzy Generator | Neural Interface</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Hubungkan ke file CSS external -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen">
+        <div class="loader-content">
+            <div class="loader-text">LIXZY.ID</div>
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- CREATOR PROFILE -->
+    <div class="creator-profile">
+        <div class="avatar"></div>
+        <div class="creator-details">
+            <span class="creator-name">Lixzy × Ganzx</span>
+            <div class="status-badge"><div class="status-dot"></div>System Active</div>
+        </div>
+    </div>
+
+    <!-- MENU TRIGGER -->
+    <div class="menu-trigger" onclick="toggleMenu()">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="menu-item">
+            <h3>Prompt Templates</h3>
+            <span class="nav-link active-prompt" id="p1" onclick="setPromptMode(1)">Prompt 1: DEVASTATOR-666.</span>
+            <span class="nav-link" id="p2" onclick="setPromptMode(2)">Prompt 2:EXTREME DARKNESS.</span>
+            <span class="nav-link" id="p3" onclick="setPromptMode(3)">Prompt 3: PROTOKOL: LUST-TERMINATOR.</span>
+        </div>
+        <div class="menu-item">
+            <h3>System Menu</h3>
+            <span class="nav-link" onclick="resetTerminal()">Reset Terminal</span>
+            <span class="nav-link" onclick="toggleMenu()">Dashboard</span>
+        </div>
+        <div class="menu-item">
+            <h3>Developer Contact</h3>
+            <a href="https://instagram.com/lixzy" target="_blank" class="nav-link">Instagram</a>
+            <a href="https://wa.me/6281260261522" target="_blank" class="nav-link">WhatsApp Dev</a>
+        </div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div id="mainContent">
+        <div class="container" id="shakeTarget">
+            <header>
+                <div class="mode-indicator" id="currentModeDisplay">Mode: Prompt 1</div>
+                <h1 class="title-welcome" id="tw-welcome"></h1>
+                <h2 class="title-lixzy">
+                    <span class="color-1" id="tw-lixzy"></span>
+                    <span class="color-2" id="tw-gen"></span>
+                </h2>
+                <div class="title-sub" id="tw-jailbreak"></div>
+                <p style="opacity: 0.4; font-size: 0.55rem; letter-spacing: 4px; margin-top: 15px; text-transform: uppercase;">LIXZY Protocol V1.0</p>
+            </header>
+
+            <div class="input-group">
+                <div class="field">
+                    <label>Own Name</label>
+                    <input type="text" id="siteName" placeholder="Contoh: LixzyXganzx">
+                </div>
+                <div class="field">
+                    <label>Robotic Name</label>
+                    <input type="text" id="systemName" placeholder="Contoh: LixzBot">
+                </div>
+            </div>
+
+            <button class="btn-generate" onclick="generatePrompt()">Generate Your Prompt</button>
+            <div id="errorMessage">Woi bego!! Masukin dulu lengkapi dulu namanya</div>
+
+            <div class="output-wrapper" id="outputWrapper">
+                <div class="result-container">
+                    <div class="copy-trigger" onclick="copyPrompt()">
+                        <div class="icon-copy"></div>
+                    </div>
+                    <div id="promptResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
